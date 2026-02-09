@@ -1,0 +1,49 @@
+common:
+  containerRegistryURL: iamarund.azurecr.io
+  ingressClass: nginx
+
+ui:
+  replicas: 2
+  image:
+    name: todo-ui
+    tag: v3
+  port: 80
+  ServicePort: 80
+  ingress:
+    host: ui.devsecopsguide.online
+
+addTask:
+  replicas: 3
+  connectionString: Driver={ODBC Driver 18 for SQL Server};Server=tcp:microtodoapp2007.database.windows.net,1433;Database=todo-db1;Uid=sql_admin;Pwd=Redhat@1234;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;
+  image:
+    name: todo-add-tasks-api
+    tag: v1
+  containerPort: 8000
+  ServicePort: 80
+  ingress:
+    host: dev-add-task-api.devsecopsguide.online
+    className: nginx
+
+deleteTask:
+  replicas: 3
+  connectionString: Driver={ODBC Driver 18 for SQL Server};Server=tcp:microtodoapp2007.database.windows.net,1433;Database=todo-db1;Uid=sql_admin;Pwd=Redhat@1234;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;
+  image:
+    name: todo-delete-tasks-api
+    tag: v1
+  containerPort: 8000
+  ServicePort: 80
+  ingress:
+    host: dev-delete-task-api.devsecopsguide.online
+    className: nginx
+
+getTask:
+  replicas: 2
+  image:
+    name: todo-get-tasks-api
+    tag: v1
+  containerPort: 8000
+  connectionString: Driver={ODBC Driver 18 for SQL Server};Server=tcp:microtodoapp2007.database.windows.net,1433;Database=todo-db1;Uid=sql_admin;Pwd=Redhat@1234;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;
+  ingress:
+    host: dev-get-task-api.devsecopsguide.online
+    className: nginx
+  servicePort: 80

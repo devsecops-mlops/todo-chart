@@ -1,0 +1,3 @@
+apiVersion: v2
+name: oss-bss-app-chart
+version: 1.0

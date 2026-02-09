@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-delete-task
+spec:
+  replicas: {{ .Values.deleteTask.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-delete-task
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-delete-task
+    spec:
+      containers:
+      - name: {{ .Release.Name }}-delete-task
+        env:
+          - name: CONNECTION_STRING
+            value: "{{ .Values.deleteTask.connectionString }}"
+        image: "{{ .Values.common.containerRegistryURL }}/{{ .Values.deleteTask.image.name }}:{{ .Values.deleteTask.image.tag }}"
+        ports:
+        - containerPort: {{ .Values.deleteTask.containerPort }}
